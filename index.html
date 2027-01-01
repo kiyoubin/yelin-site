@@ -63,7 +63,7 @@ const PHOTOS=[
 let view="home",year=2027,month=1,openIdx=null,chapIdx=null,bookOpen=false,bookIdx=null,photoIdx=null;
 const app=document.getElementById("app");
 function go(v){view=v;openIdx=null;chapIdx=null;bookOpen=false;bookIdx=null;photoIdx=null;render();window.scrollTo(0,0)}
-function setYM(){year=+document.getElementById("yy").value;month=+document.getElementById("mm").value;render()}
+function setYM(){year=+document.getElementById("yy").value;month=+document.getElementById("mm").value;const ms=[...new Set(DIARY.filter(a=>a.y===year).map(a=>a.m))];if(!ms.includes(month))month=ms[0];render()}
 function openDiary(i){view="diary";openIdx=i;render();window.scrollTo(0,0)}
 function openChap(i){chapIdx=i;render();window.scrollTo(0,0)}
 function openBook(){bookOpen=true;render();window.scrollTo(0,0)}
